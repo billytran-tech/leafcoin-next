@@ -49,9 +49,7 @@
   "Header": {
     "connectWallet": "ウォレットを接続",
     "language": "言語",
-    "docs": "ドキュメンテーション",
-    "home": "家",
-    "faq": "よくある質問"
+    "docs": "ドキュメンテーション"
   },
   "Banner": {
     "heading": "暗号通貨の通常給与を自動化します！",

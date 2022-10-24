@@ -49,9 +49,7 @@
   "Header": {
     "connectWallet": "Conectar Carteira",
     "language": "Língua",
-    "docs": "Docs",
-    "home": "Casa",
-    "faq": "FAQ"
+    "docs": "Docs"
   },
   "Banner": {
     "heading": "Automatiza pagamentos recorrentes de salários em criptomoedas!",

@@ -5,16 +5,22 @@ import { useRouter } from 'next/router';
 export default function AppSwitch() {
   const router = useRouter();
 
-  const isSalaries = router.pathname.includes('/salaries');
+  const isSalaries =
+    router.pathname === '/' ||
+    router.pathname.includes('/salaries') ||
+    router.pathname === '/create' ||
+    router.pathname === '/streams' ||
+    router.pathname === '/withdraw' ||
+    router.pathname === '/yearn';
 
-  const isVesting = router.pathname === '/' || router.pathname === '/create';
+  const isVesting = router.pathname.includes('/vesting');
 
   return (
     <span className="nav-button hidden items-center justify-between gap-3 py-1 px-1 lg:flex">
-      <Link href="/salaries" passHref>
+      <Link href="/" passHref>
         <a className={classNames('flex-1 py-1 px-3', isSalaries && activeClasses)}>Salaries</a>
       </Link>
-      <Link href="/" passHref>
+      <Link href="/vesting" passHref>
         <a className={classNames('flex-1 py-1 px-3', isVesting && activeClasses)}>Vesting</a>
       </Link>
     </span>

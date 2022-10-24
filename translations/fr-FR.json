@@ -49,9 +49,7 @@
   "Header": {
     "connectWallet": "Connectez votre portefeuille pour consulter vos flux",
     "language": "Langue",
-    "docs": "Documentation",
-    "home": "Domicile",
-    "faq": "FAQ"
+    "docs": "Documentation"
   },
   "Banner": {
     "heading": "Distribuez des paiements récurrents et transparents en crypto!",

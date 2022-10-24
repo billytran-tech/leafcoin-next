@@ -49,9 +49,7 @@
   "Header": {
     "connectWallet": "Conectar Billetera",
     "language": "Idioma",
-    "docs": "Documentos",
-    "home": "Hogar",
-    "faq": "FAQ"
+    "docs": "Documentos"
   },
   "Banner": {
     "heading": "Autimatiza los pagos recurrentes de la nomina en crypto!",

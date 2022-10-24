@@ -49,9 +49,7 @@
   "Header": {
     "connectWallet": "Connect Wallet",
     "language": "Language",
-    "docs": "Docs",
-    "home": "Home",
-    "faq": "FAQ"
+    "docs": "Docs"
   },
   "Banner": {
     "heading": "Automate recurring salary payments in crypto!",
