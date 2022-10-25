@@ -38,6 +38,8 @@ export default function HeaderMenu({
 
   const isMounted = useIsMounted();
 
+  setTheme('dark');
+
   const isDark = resolvedTheme === 'dark';
 
   const address = accountData ? formatAddress(accountData.address) : null;
@@ -116,16 +118,6 @@ export default function HeaderMenu({
         </Menu>
       )}
 
-      <MenuItem
-        label={
-          <>
-            <span className="cursor-pointer">{t1('getStarted')}</span>
-            <PlayIcon className="h-4 w-4" />
-          </>
-        }
-        onClick={onboardDialog.toggle}
-      />
-
       {isLg && (
         <MenuItem
           label={
@@ -152,21 +144,10 @@ export default function HeaderMenu({
         />
       )}
 
-      <Menu label={t2('language')}>
-        {locales.map((locale) => (
-          <MenuItem
-            style={{ cursor: 'pointer' }}
-            label={locale.name}
-            key={locale.id}
-            onClick={() => updateLocale(locale.id)}
-          />
-        ))}
-      </Menu>
-
       <MenuItem
         label={
           <a
-            href="https://docs.llamapay.io/"
+            href="https://docs.theleafcoin.io/"
             target="_blank"
             rel="noreferrer noopener"
             className="flex w-full items-center justify-between gap-4 font-normal"
@@ -180,42 +161,16 @@ export default function HeaderMenu({
       <MenuItem
         label={
           <a
-            href="https://docs.llamapay.io/llamapay/gnosis-safe/adding-as-a-custom-app"
+            href="https://faq.theleafcoin.io"
             target="_blank"
             rel="noreferrer noopener"
             className="flex w-full items-center justify-between gap-4 font-normal"
           >
-            <span>Gnosis Safe</span>
-            <LibraryIcon className="h-4 w-4" />
-          </a>
-        }
-      />
-
-      <MenuItem
-        label={
-          <a
-            href="https://github.com/banteg/ape-llamapay"
-            target="_blank"
-            rel="noreferrer noopener"
-            className="flex w-full items-center justify-between gap-4 font-normal"
-          >
-            <span>Ape SDK</span>
+            <span>FAQ</span>
             <TerminalIcon className="h-4 w-4" />
           </a>
         }
       />
-
-      {isMounted && (
-        <MenuItem
-          label={
-            <>
-              <span className="cursor-pointer">{isDark ? t('lightTheme') : t('darkTheme')}</span>
-              {isDark ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
-            </>
-          }
-          onClick={() => setTheme(isDark ? 'light' : 'dark')}
-        />
-      )}
     </Menu>
   );
 }

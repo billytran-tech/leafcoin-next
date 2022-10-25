@@ -15,7 +15,7 @@ const Header = ({ onboardDialog, walletDialog }: { onboardDialog: DisclosureStat
 
   return (
     <header
-      className="flex items-center justify-between gap-10 bg-lp-green-1 text-base dark:bg-lp-gray-5"
+      className="flex items-center justify-between gap-10 lc-blue-gradient text-base"
       style={{
         paddingInline: 'clamp(0.5rem, 2.5vw, 2rem)',
         paddingBlock: 'clamp(1rem, 2.5vh, 2rem)',
@@ -29,7 +29,6 @@ const Header = ({ onboardDialog, walletDialog }: { onboardDialog: DisclosureStat
       </Link>
 
       <nav className="flex flex-shrink-0 items-center justify-between gap-[0.625rem]">
-        <AppSwitch />
 
         {data ? (
           <>

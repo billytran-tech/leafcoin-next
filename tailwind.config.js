@@ -23,6 +23,8 @@ module.exports = {
         'lp-green-2': '#BFF1E7',
         'lp-green-3': '#55E2C3',
         'lp-green-4': '#525A5A',
+        'lc-gray-1': '#8B8B8C',
+        'lc-blue-1': '#2196F3',
       },
     },
   },
