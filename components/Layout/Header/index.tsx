@@ -15,7 +15,7 @@ const Header = ({ onboardDialog, walletDialog }: { onboardDialog: DisclosureStat
 
   return (
     <header
-      className="flex items-center justify-between gap-10 lc-blue-gradient text-base"
+      className="flex items-center justify-between gap-10 lc-blue-gradient dark:lc-black-gradient text-base"
       style={{
         paddingInline: 'clamp(0.5rem, 2.5vw, 2rem)',
         paddingBlock: 'clamp(1rem, 2.5vh, 2rem)',

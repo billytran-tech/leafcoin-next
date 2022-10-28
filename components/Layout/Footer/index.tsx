@@ -11,10 +11,10 @@ const Widget = dynamic(() => import('./AnteWIdget'), {
 // TODO add translations
 const Footer = () => {
   return (
-    <footer className="relative mt-20 flex flex-col flex-wrap gap-12 bg-lp-gray-5 p-10 text-lp-white sm:p-20 sm:min-h-[26.25rem] md:min-h-[20rem] md:flex-row md:justify-between md:p-24">
+    <footer className="relative mt-20 flex flex-col flex-wrap gap-12 bg-lc-black p-10 text-lp-white sm:p-20 sm:min-h-[26.25rem] md:min-h-[20rem] md:flex-row md:justify-between md:p-24">
       <div className="z-10 flex flex-col gap-4 2xl:gap-8 items-start">
         <Logo />
-        <p className="flex w-fit flex-wrap gap-[2px] rounded text-sm text-lc-blue-1 backdrop-blur-xl lg:text-base xl:flex-col">
+        <p className="flex w-fit flex-wrap gap-[2px] rounded text-sm text-lc-primary backdrop-blur-xl lg:text-base xl:flex-col">
           <span>© LeafCoin 2022.</span> <span>All rights reserved.</span>
         </p>
       </div>

@@ -5,7 +5,7 @@ import VestingSection from 'components/Vesting';
 
 const Vesting: NextPage = () => {
   return (
-    <Layout className="app-section mx-auto mt-12 flex w-full flex-col items-center space-y-6 pb-8 dark:bg-lc-gray-1">
+    <Layout className="app-section mx-auto flex w-full flex-col items-center space-y-6 py-8 dark:bg-lc-gray">
       <VestingSection />
     </Layout>
   );

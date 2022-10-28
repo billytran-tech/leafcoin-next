@@ -4,19 +4,24 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Krungthep';
+  src: url('./fonts/Krungthep.ttf');
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Krungthep', Calibri;
   }
 
   .font-exo {
-    font-family: 'Exo 2', sans-serif;
+    font-family: 'Krungthep', Calibri;
   }
 
   @supports (font-variation-settings: normal) {
     html {
-      font-family: 'Inter var', sans-serif;
+      font-family: 'Krungthep', Calibri;
     }
   }
 
@@ -48,13 +53,14 @@
   }
 
   .nav-button {
-    @apply shadow-1 rounded-[10px] border border-lp-secondary py-2 px-4 font-medium text-lp-primary dark:border-transparent dark:text-lp-black;
+    @apply shadow-1 rounded-[10px] border border-lc-secondary py-2 px-4 font-medium text-lp-black dark:border-transparent dark:text-lp-black;
     background-image: linear-gradient(#99e800, #72c100);
   }
 
   .primary-button {
-    @apply whitespace-nowrap rounded-[10px] bg-lp-primary py-2 px-8 text-sm font-bold text-lp-white disabled:cursor-not-allowed dark:text-lp-black;
+    @apply whitespace-nowrap rounded-[10px] py-2 px-8 text-sm font-bold text-lp-black disabled:cursor-not-allowed dark:text-lp-black;
     box-shadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px rgba(0, 0, 0, 0.14), 0px 1px 5px rgba(0, 0, 0, 0.12);
+    background-image: linear-gradient(#99e800, #72c100);
   }
 
   .secondary-button {
@@ -224,6 +230,10 @@
 
   .lc-blue-gradient {
     background-image: linear-gradient(#2196f3, #005c8c);
+  }
+
+  .lc-black-gradient {
+    background-image: linear-gradient(#555555, #000000);
   }
 
   @media (max-width: 22.5rem) {

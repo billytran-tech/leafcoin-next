@@ -38,7 +38,9 @@ export default function HeaderMenu({
 
   const isMounted = useIsMounted();
 
-  setTheme('dark');
+  if (!resolvedTheme) {
+    setTheme('dark');
+  }
 
   const isDark = resolvedTheme === 'dark';
 
@@ -171,6 +173,18 @@ export default function HeaderMenu({
           </a>
         }
       />
+
+      {isMounted && (
+        <MenuItem
+          label={
+            <>
+              <span className="cursor-pointer">{isDark ? t('lightTheme') : t('darkTheme')}</span>
+              {isDark ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
+            </>
+          }
+          onClick={() => setTheme(isDark ? 'light' : 'dark')}
+        />
+      )}
     </Menu>
   );
 }
