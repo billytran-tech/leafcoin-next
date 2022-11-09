@@ -27,10 +27,10 @@ export default function HowItWorks({ onboardDialog }: { onboardDialog: Disclosur
           key={'LEAF price'}
           className="flex max-w-xl flex-1 flex-col flex-nowrap gap-4 rounded-[0.375rem] bg-lc-primary bg-opacity-40 p-6 text-xl dark:bg-lc-black sm:flex-row sm:items-center sm:gap-10 lg:w-full lg:max-w-full"
         >
-          <div className="h-[52px] flex-shrink-0 self-start sm:h-[88px] sm:self-center">
+          <div className="w-[52px] flex-shrink-0 self-center sm:w-[88px] sm:self-start">
             <Image src={leafCoin} alt={leafCoin} objectFit="contain" />
           </div>
-          <div className="flex flex-col gap-2 sm:gap-[0.625rem]">
+          <div className="flex flex-col gap-2 text-center sm:gap-[0.625rem] sm:text-left">
             <h2 className="font-exo text-[1.875rem] font-bold">{'LEAF price'}</h2>
             <p className='text-lc-blue dark:text-lc-primary'>{'$1,000'}</p>
           </div>
@@ -39,10 +39,10 @@ export default function HowItWorks({ onboardDialog }: { onboardDialog: Disclosur
           key={'Buy LEAF on Uniswap'}
           className="flex max-w-xl flex-1 flex-col flex-nowrap gap-4 rounded-[0.375rem] bg-lc-primary bg-opacity-40 p-6 text-xl dark:bg-lc-black sm:flex-row sm:items-center sm:gap-10 lg:w-full lg:max-w-full"
         >
-          <div className="h-[52px] flex-shrink-0 self-start sm:h-[88px] sm:self-center">
+          <div className="w-[52px] flex-shrink-0 self-center sm:w-[88px] sm:self-start">
             <Image src={uniswap} alt={uniswap} objectFit="contain" />
           </div>
-          <div className="flex flex-col gap-2 sm:gap-[0.625rem]">
+          <div className="flex flex-col gap-2 text-center sm:gap-[0.625rem] sm:text-left">
             <h2 className="font-exo text-[1.875rem] font-bold text-lc-blue dark:text-lc-primary underline">
               <a href={'https://app.uniswap.org/#/swap?inputCurrency=ETH&outputCurrency=LEAF'} target='blank'>
                 {'Buy LEAF on Uniswap'}
@@ -54,7 +54,7 @@ export default function HowItWorks({ onboardDialog }: { onboardDialog: Disclosur
 
       <div className="flex w-full flex-col">
         <button
-          className="nav-button mx-auto mt-[1.875rem] mb-[3.5rem] w-full max-w-[26.25rem] dark:bg-lp-secondary dark:text-lp-black"
+          className="nav-button mx-auto lg:mt-[1.875rem] lg:mb-[3.5rem] w-full max-w-[26.25rem] dark:bg-lp-secondary dark:text-lp-black"
           onClick={onboardDialog.toggle}
         >
           Add LEAF on MetaMask
