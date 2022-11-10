@@ -1,18 +1,32 @@
-import { useState } from 'react';
 import Image from 'next/image';
-import { DisclosureState, Select, SelectArrow, SelectLabel, useSelectState } from 'ariakit';
-import { InputAmountWithDuration } from 'components/Form';
-import { StreamIcon } from 'components/Icons';
+import { DisclosureState } from 'ariakit';
 import leafCoin from 'public/leafCoin.svg';
 import uniswap from 'public/uniswap.svg';
-import classNames from 'classnames';
-import Payer from './Payer';
-import Payee from './Payee';
+import useGetLeafInfo from 'queries/useGetLeafInfo';
+import { networkDetails, defaultNetwork } from 'utils/constants';
+import { addTokenToWallet } from 'utils/addTokenToWallet';
 
 // TODO add translations
 export default function HowItWorks({ onboardDialog }: { onboardDialog: DisclosureState }) {
-  const select = useSelectState();
-  const [showPayee, setPayee] = useState(false);
+  const { data, isLoading, error } = useGetLeafInfo();
+  const pros = [
+    {
+      name: 'Total Supply',
+      description: data ? new Intl.NumberFormat('en-US').format(Number(data.totalSupply)) : '-',
+    },
+    {
+      name: 'Circulating Supply',
+      description: data ? new Intl.NumberFormat('en-US').format(Number(data.circulatingSupply)) : '-',
+    },
+    {
+      name: 'Holder Count',
+      description: '1,000,000',
+    },
+    {
+      name: 'LEAF Liquidity',
+      description: data ? new Intl.NumberFormat('en-US').format(Number(data.leafLiquidity)) : '-',
+    },
+  ];
 
   return (
     <div className="mb-[-5rem] flex flex-col items-center justify-between gap-16 bg-lc-primary bg-opacity-40 p-10 text-lc-black dark:bg-lc-black dark:bg-opacity-60 dark:text-lc-white sm:p-20 sm:!py-[4.5rem] xl:p-24">
@@ -32,7 +46,9 @@ export default function HowItWorks({ onboardDialog }: { onboardDialog: Disclosur
           </div>
           <div className="flex flex-col gap-2 text-center sm:gap-[0.625rem] sm:text-left">
             <h2 className="font-exo text-[1.875rem] font-bold">{'LEAF price'}</h2>
-            <p className='text-lc-blue dark:text-lc-primary'>{'$1,000'}</p>
+            <p className="text-lc-blue dark:text-lc-primary">
+              {data ? `$${new Intl.NumberFormat('en-US').format(data.leafPrice)}` : '-'}
+            </p>
           </div>
         </article>
         <article
@@ -43,8 +59,8 @@ export default function HowItWorks({ onboardDialog }: { onboardDialog: Disclosur
             <Image src={uniswap} alt={uniswap} objectFit="contain" />
           </div>
           <div className="flex flex-col gap-2 text-center sm:gap-[0.625rem] sm:text-left">
-            <h2 className="font-exo text-[1.875rem] font-bold text-lc-blue dark:text-lc-primary underline">
-              <a href={'https://app.uniswap.org/#/swap?inputCurrency=ETH&outputCurrency=LEAF'} target='blank'>
+            <h2 className="font-exo text-[1.875rem] font-bold text-lc-blue underline dark:text-lc-primary">
+              <a href={'https://app.uniswap.org/#/swap?inputCurrency=ETH&outputCurrency=LEAF'} target="blank">
                 {'Buy LEAF on Uniswap'}
               </a>
             </h2>
@@ -54,8 +70,8 @@ export default function HowItWorks({ onboardDialog }: { onboardDialog: Disclosur
 
       <div className="flex w-full flex-col">
         <button
-          className="nav-button mx-auto lg:mt-[1.875rem] lg:mb-[3.5rem] w-full max-w-[26.25rem] dark:bg-lp-secondary dark:text-lp-black"
-          onClick={onboardDialog.toggle}
+          className="nav-button mx-auto w-full max-w-[26.25rem] dark:bg-lp-secondary dark:text-lp-black lg:mt-[1.875rem] lg:mb-[3.5rem]"
+          onClick={addTokenToWallet('LEAF', networkDetails[defaultNetwork].leafToken)}
         >
           Add LEAF on MetaMask
         </button>
@@ -68,29 +84,10 @@ export default function HowItWorks({ onboardDialog }: { onboardDialog: Disclosur
             className="col-span-1 flex max-w-xl flex-col gap-[0.625rem] rounded-[0.375rem] bg-lc-white p-8 text-center text-xl dark:bg-lc-gray dark:bg-opacity-40 lg:max-w-full"
           >
             <h2 className="font-exo text-[1.875rem] font-bold">{pro.name}</h2>
-            <p className='text-lc-blue dark:text-lc-primary'>{pro.description}</p>
+            <p className="text-lc-blue dark:text-lc-primary">{pro.description}</p>
           </article>
         ))}
       </div>
     </div>
   );
 }
-
-const pros = [
-  {
-    name: 'Total Supply',
-    description: '1,000,000',
-  },
-  {
-    name: 'Circulating Supply',
-    description: '1,000,000',
-  },
-  {
-    name: 'Holder Count',
-    description: '1,000,000',
-  },
-  {
-    name: 'LEAF Liquidity',
-    description: '$1,000,000',
-  },
-];

@@ -12,6 +12,10 @@ export const VESTING_FACTORY_KOVAN = '0xB93427b83573C8F27a08A909045c3e809610411a
 export const VESTING_FACTORY_FUJI = '0xB93427b83573C8F27a08A909045c3e809610411a';
 export const VESTING_FACTORY_GOERLI = '0x985A0DD877aD2E445e6E7BB58d5600b3F04dDC31';
 
+export const LEAF_TOKEN_GOERLI = '0x0001f3EE0fdcdD43aa50F304b723BAe1f4BAD19d';
+export const LEAF_ETH_POOL_GOERLI = '0xCB1d52a5C93Bc0e43A92E2A08eB69844e6Da21E8';
+export const ETH_PRICE_FEED_GOERLI = '0xD4a33860578De61DBAbDc8BFdb98FD742fA7028e';
+
 // LIVE
 export const FACTORY_AVALANCHE = '0x7d507b4c2d7e54da5731f643506996da8525f4a3';
 export const FACTORY_POLYGON = '0xde1C04855c2828431ba637675B6929A684f84C7F';
@@ -71,6 +75,9 @@ interface INetworkDetails {
     logoURI: string;
     tokenListId?: string;
     vestingFactory: string;
+    leafToken: string;
+    leafEthPool: string;
+    ethPriceFeed: string;
   };
 }
 
@@ -86,7 +93,9 @@ interface ITokenWhitelist {
   };
 }
 
-export const defaultProvider = providers.getDefaultProvider(4, {
+export const defaultNetwork = 5;
+
+export const defaultProvider = providers.getDefaultProvider(defaultNetwork, {
   alchemy: alchemyId,
   etherscan: etherscanKey,
   infura: infuraId,
@@ -111,6 +120,9 @@ export const networkDetails: INetworkDetails = {
     prefix: 'ethereum',
     logoURI: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/info/logo.png',
     vestingFactory: VESTING_FACTORY_RINKEBY,
+    leafToken: LEAF_TOKEN_GOERLI,
+    leafEthPool: LEAF_ETH_POOL_GOERLI,
+    ethPriceFeed: ETH_PRICE_FEED_GOERLI,
   },
   42: {
     rpcUrl: `https://kovan.infura.io/v3/${infuraId}`,
@@ -128,6 +140,9 @@ export const networkDetails: INetworkDetails = {
     prefix: 'ethereum',
     logoURI: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/info/logo.png',
     vestingFactory: VESTING_FACTORY_KOVAN,
+    leafToken: LEAF_TOKEN_GOERLI,
+    leafEthPool: LEAF_ETH_POOL_GOERLI,
+    ethPriceFeed: ETH_PRICE_FEED_GOERLI,
   },
   43113: {
     rpcUrl: 'https://api.avax-test.network/ext/bc/C/rpc',
@@ -141,6 +156,9 @@ export const networkDetails: INetworkDetails = {
     prefix: 'avax',
     logoURI: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/avalanchex/info/logo.png',
     vestingFactory: VESTING_FACTORY_FUJI,
+    leafToken: LEAF_TOKEN_GOERLI,
+    leafEthPool: LEAF_ETH_POOL_GOERLI,
+    ethPriceFeed: ETH_PRICE_FEED_GOERLI,
   },
   43114: {
     rpcUrl: 'https://api.avax.network/ext/bc/C/rpc',
@@ -155,6 +173,9 @@ export const networkDetails: INetworkDetails = {
     logoURI: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/avalanchex/info/logo.png',
     tokenListId: 'avalanche',
     vestingFactory: VESTING_FACTORY_AVALANCHE,
+    leafToken: LEAF_TOKEN_GOERLI,
+    leafEthPool: LEAF_ETH_POOL_GOERLI,
+    ethPriceFeed: ETH_PRICE_FEED_GOERLI,
   },
   137: {
     rpcUrl: 'https://polygon-rpc.com/',
@@ -169,6 +190,9 @@ export const networkDetails: INetworkDetails = {
     logoURI: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/polygon/info/logo.png',
     tokenListId: 'polygon-pos',
     vestingFactory: VESTING_FACTORY_POLYGON,
+    leafToken: LEAF_TOKEN_GOERLI,
+    leafEthPool: LEAF_ETH_POOL_GOERLI,
+    ethPriceFeed: ETH_PRICE_FEED_GOERLI,
   },
   250: {
     rpcUrl: 'https://rpc.ftm.tools/',
@@ -183,6 +207,9 @@ export const networkDetails: INetworkDetails = {
     logoURI: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/fantom/info/logo.png',
     tokenListId: 'fantom',
     vestingFactory: VESTING_FACTORY_FANTOM,
+    leafToken: LEAF_TOKEN_GOERLI,
+    leafEthPool: LEAF_ETH_POOL_GOERLI,
+    ethPriceFeed: ETH_PRICE_FEED_GOERLI,
   },
   1: {
     rpcUrl: 'https://rpc.ankr.com/eth',
@@ -197,6 +224,9 @@ export const networkDetails: INetworkDetails = {
     logoURI: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/info/logo.png',
     tokenListId: 'ethereum',
     vestingFactory: VESTING_FACTORY_MAINNET,
+    leafToken: LEAF_TOKEN_GOERLI,
+    leafEthPool: LEAF_ETH_POOL_GOERLI,
+    ethPriceFeed: ETH_PRICE_FEED_GOERLI,
   },
   10: {
     rpcUrl: 'https://mainnet.optimism.io',
@@ -211,6 +241,9 @@ export const networkDetails: INetworkDetails = {
     logoURI: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/optimism/info/logo.png',
     tokenListId: 'optimistic-ethereum',
     vestingFactory: VESTING_FACTORY_OPTIMISM,
+    leafToken: LEAF_TOKEN_GOERLI,
+    leafEthPool: LEAF_ETH_POOL_GOERLI,
+    ethPriceFeed: ETH_PRICE_FEED_GOERLI,
   },
   42161: {
     rpcUrl: 'https://arb1.arbitrum.io/rpc',
@@ -225,6 +258,9 @@ export const networkDetails: INetworkDetails = {
     logoURI: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/arbitrum/info/logo.png',
     tokenListId: 'arbitrum-one',
     vestingFactory: VESTING_FACTORY_ARBITRUM,
+    leafToken: LEAF_TOKEN_GOERLI,
+    leafEthPool: LEAF_ETH_POOL_GOERLI,
+    ethPriceFeed: ETH_PRICE_FEED_GOERLI,
   },
   56: {
     rpcUrl: 'https://rpc.ankr.com/bsc',
@@ -239,6 +275,9 @@ export const networkDetails: INetworkDetails = {
     logoURI: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/binance/info/logo.png',
     tokenListId: 'binance-smart-chain',
     vestingFactory: VESTING_FACTORY_BSC,
+    leafToken: LEAF_TOKEN_GOERLI,
+    leafEthPool: LEAF_ETH_POOL_GOERLI,
+    ethPriceFeed: ETH_PRICE_FEED_GOERLI,
   },
   100: {
     rpcUrl: 'https://xdai-rpc.gateway.pokt.network',
@@ -253,6 +292,9 @@ export const networkDetails: INetworkDetails = {
     logoURI: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/xdai/info/logo.png',
     tokenListId: 'xdai',
     vestingFactory: VESTING_FACTORY_XDAI,
+    leafToken: LEAF_TOKEN_GOERLI,
+    leafEthPool: LEAF_ETH_POOL_GOERLI,
+    ethPriceFeed: ETH_PRICE_FEED_GOERLI,
   },
   82: {
     rpcUrl: 'https://rpc.meter.io',
@@ -267,6 +309,9 @@ export const networkDetails: INetworkDetails = {
     logoURI: 'https://assets.coingecko.com/coins/images/11848/large/mtrg-logo.png?1595062273',
     tokenListId: 'meter',
     vestingFactory: VESTING_FACTORY_METER,
+    leafToken: LEAF_TOKEN_GOERLI,
+    leafEthPool: LEAF_ETH_POOL_GOERLI,
+    ethPriceFeed: ETH_PRICE_FEED_GOERLI,
   },
   5: {
     rpcUrl: `https://goerli.infura.io/v3/${infuraId}`,
@@ -284,6 +329,9 @@ export const networkDetails: INetworkDetails = {
     prefix: 'ethereum',
     logoURI: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/info/logo.png',
     vestingFactory: VESTING_FACTORY_GOERLI,
+    leafToken: LEAF_TOKEN_GOERLI,
+    leafEthPool: LEAF_ETH_POOL_GOERLI,
+    ethPriceFeed: ETH_PRICE_FEED_GOERLI,
   },
   1088: {
     rpcUrl: 'https://andromeda.metis.io/?owner=1088',
@@ -298,6 +346,9 @@ export const networkDetails: INetworkDetails = {
     tokenListId: 'metis-andromeda',
     logoURI: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/metis/info/logo.png',
     vestingFactory: VESTING_FACTORY_METIS,
+    leafToken: LEAF_TOKEN_GOERLI,
+    leafEthPool: LEAF_ETH_POOL_GOERLI,
+    ethPriceFeed: ETH_PRICE_FEED_GOERLI,
   },
 };
 

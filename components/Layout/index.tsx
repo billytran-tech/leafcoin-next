@@ -1,17 +1,16 @@
 import * as React from 'react';
 import Head from 'next/head';
-import { useRouter } from 'next/router';
 import { useDialogState } from 'ariakit';
 import classNames from 'classnames';
 import { useAccount } from 'wagmi';
 import Header from './Header';
-import Hero from './Hero';
 import Footer from './Footer';
 import OnboardDialog from 'components/Onboard';
 import CustomToast from 'components/CustomToast';
 import StaleSubgraphWarning from 'components/StaleSubgraphWarning';
 import HowItWorks from './HowItWorks';
 import GnosisSafeWarning from 'components/GnosisSafeWarning';
+import MyWallet from 'components/MyWallet';
 
 interface ILayoutProps {
   children: React.ReactNode;
@@ -25,8 +24,6 @@ export default function Layout({ children, className, ...props }: ILayoutProps) 
   const onboardDialog = useDialogState();
   const walletDialog = useDialogState();
 
-  const router = useRouter();
-
   return (
     <>
       <Head>
@@ -39,6 +36,8 @@ export default function Layout({ children, className, ...props }: ILayoutProps) 
       <StaleSubgraphWarning />
 
       <Header onboardDialog={onboardDialog} walletDialog={walletDialog} />
+
+      {data ? <MyWallet /> : <></>}
 
       {data ? (
         <main className={classNames('flex-1', className)} {...props}>
